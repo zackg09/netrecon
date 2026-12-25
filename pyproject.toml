@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netrecon"
+version = "0.6.0"
+description = "AI-driven, scope-guarded network vulnerability assessment with a live 3D map."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Zack Goldman" }]
+keywords = [
+    "security", "network", "nmap", "nuclei", "pentest",
+    "vulnerability", "ai", "agent", "ollama", "scanner",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+dependencies = [
+    "openai>=1.40.0",
+    "python-dotenv>=1.0.0",
+    "textual>=0.80.0",
+    "netaddr>=1.0.0",
+]
+
+[project.urls]
+# TODO: update to your repository once published
+Homepage = "https://github.com/zackg09/netrecon"
+Issues = "https://github.com/zackg09/netrecon/issues"
+
+[project.scripts]
+netrecon = "netrecon.__main__:main"
+
+[tool.setuptools]
+packages = ["netrecon"]
+
+[tool.setuptools.package-data]
+netrecon = ["banner.txt", "webapp.html"]
